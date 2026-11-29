@@ -3,7 +3,7 @@ import java.util.*;
 
 public class CsvReader {
 
-    public ArrayList<String[]> read(File arquivo) throws IOException {
+    public ArrayList<String[]> ler(File arquivo) throws IOException {
 
         ArrayList<String[]> registros = new ArrayList<>();
 
