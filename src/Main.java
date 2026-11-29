@@ -1,5 +1,39 @@
-public class Main {
-    public static void main(String[] args){
+import conversortexto.*;
+import itens.*;
+import usuarios.*;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        File pessoas = new File("src/sistema/pessoas.csv");
+        File acervo = new File("src/sistema/acervo.csv");
+
+        ConversorPessoas conversorPessoas =
+                new ConversorPessoas();
+
+        ConversorItensLaboratorio conversorItensLaboratorio =
+                new ConversorItensLaboratorio();
+
+        ArrayList<Pessoa> listaPessoas;
+        ArrayList<ItemLaboratorio> listaItensLaboratorio;
+
+        try {
+
+            listaPessoas =
+                    conversorPessoas.carregar(pessoas);
+
+            listaItensLaboratorio =
+                    conversorItensLaboratorio.carregar(acervo);
+
+            System.out.println("Dados carregados!");
+
+        } catch (IOException | IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

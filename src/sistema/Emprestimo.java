@@ -1,13 +1,13 @@
 import java.time.LocalDate;
 
-import Itens.ItemLaboratorio;
+import itens.ItemLaboratorio;
 
 public class Emprestimo {
 
     private final ItemLaboratorio itemLaboratorio;
     private final Pessoa pessoaDevedora;
-    private final LocalDate dataEmprestimo;
-    private final LocalDate dataPrevista;
+    private LocalDate dataEmprestimo;
+    private LocalDate dataPrevista;
     private LocalDate dataDevolucao;
     private double valorMulta;
 
