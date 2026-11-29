@@ -1,4 +1,4 @@
-package Multas;
+package multas;
 
 public class MultaFixa implements RegraMulta {
 
@@ -10,6 +10,9 @@ public class MultaFixa implements RegraMulta {
 
     @Override
     public double calcularMulta(int diasAtraso) {
+        if(diasAtraso <= 0) {
+            return 0;
+        }
 
         return diasAtraso * valorInicialMulta;
 

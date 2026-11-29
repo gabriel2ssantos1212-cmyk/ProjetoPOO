@@ -1,6 +1,6 @@
 package itens;
 
-import Multas.*;
+import multas.*;
 
 public abstract class ItemLaboratorio {
 

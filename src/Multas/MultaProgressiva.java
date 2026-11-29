@@ -1,4 +1,4 @@
-package Multas;
+package multas;
 
 public class MultaProgressiva implements RegraMulta {
 

@@ -1,6 +1,6 @@
 package itens;
 
-import Multas.MultaIsenta;
+import multas.MultaIsenta;
 
 public class KitComponentes extends ItemLaboratorio {
 
