@@ -1,7 +1,7 @@
 import java.io.*;
 import java.util.*;
 
-class CsvReader {
+public class CsvReader {
 
     public ArrayList<String[]> read(File arquivo) throws IOException {
 
