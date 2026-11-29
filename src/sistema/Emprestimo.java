@@ -1,5 +1,8 @@
+package sistema;
+
 import java.time.LocalDate;
 
+import usuarios.Pessoa;
 import itens.ItemLaboratorio;
 
 public class Emprestimo {

@@ -1,3 +1,5 @@
+package usuarios;
+
 public class Pessoa {
 
     private String matricula;
