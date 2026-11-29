@@ -1,4 +1,4 @@
-package Itens;
+package itens;
 
 import Multas.*;
 
@@ -16,6 +16,15 @@ public abstract class ItemLaboratorio {
         this.descricao = descricao;
         this.regraMulta = regraMulta;
 
+    }
+    public String getPatrimonio() {
+        return patrimonio;
+    }
+    public String getDescricao() {
+        return descricao;
+    }
+    public RegraMulta getRegraMulta() {
+        return regraMulta;
     }
 
 }
