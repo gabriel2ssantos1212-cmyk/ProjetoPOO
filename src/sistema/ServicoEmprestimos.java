@@ -12,9 +12,7 @@ public class ServicoEmprestimos {
                               ArrayList<Pessoa> listaPessoas) {
 
         if(listaItens == null || listaPessoas == null){
-          throw new IllegalArgumentException(
-            "As listas de itens e pessoas são obrigatórias."
-        );
+          throw new IllegalArgumentException("As listas de itens e pessoas são obrigatórias.");
         }
         this.listaItens = listaItens;
         this.listaPessoas = listaPessoas;
@@ -24,9 +22,7 @@ public class ServicoEmprestimos {
     private ItemLaboratorio buscarItem(String patrimonio) {
 
         if(patrimonio == null || patrimonio.isBlank()) {
-            throw new IllegalArgumentException(
-                "O patrimônio do item deve ser informado."
-            );
+            throw new IllegalArgumentException("O patrimônio do item deve ser informado.");
         }
 
         for(ItemLaboratorio item : listaItens) {
@@ -35,17 +31,13 @@ public class ServicoEmprestimos {
             }
         }
 
-        throw new IllegalArgumentException(
-            "Item não encontrado: " + patrimonio
-        );
+        throw new IllegalArgumentException("Item não encontrado: " + patrimonio);
     }
 
     private Pessoa buscarPessoa(String matricula) {
 
         if(matricula == null || matricula.isBlank()) {
-            throw new IllegalArgumentException(
-                "A matrícula da pessoa deve ser informada."
-            );
+            throw new IllegalArgumentException("A matrícula da pessoa deve ser informada.");
         }
 
         for(Pessoa pessoa : listaPessoas) {
@@ -54,9 +46,7 @@ public class ServicoEmprestimos {
                 return pessoa;
             }
         }
-        throw new IllegalArgumentException(
-            "Pessoa não encontrada: " + matricula
-        );
+        throw new IllegalArgumentException("Pessoa não encontrada: " + matricula);
     }
 
     private Emprestimo buscarEmprestimo(String patrimonio) {
@@ -75,9 +65,7 @@ public class ServicoEmprestimos {
         Pessoa pessoa = buscarPessoa(matricula);
 
         if(buscarEmprestimo(item.getPatrimonio()) != null) {
-            throw new ItemJaEmprestadoException(
-                "O item " + patrimonio + " já está emprestado."
-            );
+            throw new ItemJaEmprestadoException("O item " + patrimonio + " já está emprestado.");
         }
 
         Emprestimo emprestimo = new Emprestimo(item, pessoa);
@@ -92,9 +80,7 @@ public class ServicoEmprestimos {
         Emprestimo emprestimo = buscarEmprestimo(item.getPatrimonio());
 
         if(emprestimo == null) {
-            throw new IllegalArgumentException(
-                "Não existe empréstimo ativo para o item " + patrimonio + "."
-            );
+            throw new IllegalArgumentException("Não existe empréstimo ativo para o item " + patrimonio + ".");
         }
 
         emprestimo.registrarDevolucao();
@@ -128,9 +114,7 @@ public class ServicoEmprestimos {
     public ArrayList<Emprestimo> listarTodosEmprestimos(Pessoa pessoa) {
 
         if(pessoa == null) {
-            throw new IllegalArgumentException(
-                "A pessoa informada é obrigatória."
-            );
+            throw new IllegalArgumentException("A pessoa informada é obrigatória.");
         }
 
         ArrayList<Emprestimo> emprestimosPessoa = new ArrayList<>();

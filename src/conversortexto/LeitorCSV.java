@@ -8,8 +8,7 @@ public class LeitorCSV {
 
         ArrayList<String[]> registros = new ArrayList<>();
 
-        try (BufferedReader leitor =
-                     new BufferedReader(new FileReader(arquivo))) {
+        try (BufferedReader leitor = new BufferedReader(new FileReader(arquivo))) {
 
             String linha;
 

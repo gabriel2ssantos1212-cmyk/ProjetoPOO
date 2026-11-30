@@ -16,9 +16,7 @@ public class Emprestimo {
 
     public Emprestimo(ItemLaboratorio item, Pessoa pessoa) {
         if(item == null || pessoa == null) {
-            throw new IllegalArgumentException(
-                "O item e a pessoa são obrigatórios."
-            );
+            throw new IllegalArgumentException("O item e a pessoa são obrigatórios.");
         }
         this.itemLaboratorio = item;
         this.pessoaDevedora = pessoa;

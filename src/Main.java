@@ -37,6 +37,11 @@ public class Main {
 
         ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(listaItensLaboratorio, listaPessoas);
 
+        System.out.println("===== TESTE DE CARREGAMENTO =====");
+        System.out.println("Pessoas carregadas: " + listaPessoas.size());
+        System.out.println("Itens carregados: " + listaItensLaboratorio.size());
+        System.out.println("=================================");
+
         Scanner sc = new Scanner(System.in);
 
         int opcao = -1;
@@ -54,7 +59,6 @@ public class Main {
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
-            // Leitura da opção
             try {
                 opcao = Integer.parseInt(sc.nextLine());
 

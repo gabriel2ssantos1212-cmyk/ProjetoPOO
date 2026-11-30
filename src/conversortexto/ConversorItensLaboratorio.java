@@ -6,8 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-//requer maior atenção
-
 public class ConversorItensLaboratorio {
 
     private ItemLaboratorio traduzirItem(String[] registro) {
@@ -41,9 +39,7 @@ public class ConversorItensLaboratorio {
         for (String[] registro : registros) {
 
             if (registro.length != 3) {
-                throw new IllegalArgumentException(
-                        "Registro fora dos padrões de ItemLaboratorio"
-                );
+                throw new IllegalArgumentException("Registro fora dos padrões de ItemLaboratorio");
             }
 
             ItemLaboratorio novoItemLaboratorio = traduzirItem(registro);

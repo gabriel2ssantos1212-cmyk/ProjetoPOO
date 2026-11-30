@@ -18,9 +18,7 @@ public class ConversorPessoas {
         for (String[] registro : registros) {
 
             if (registro.length != 2) {
-                throw new IllegalArgumentException(
-                        "Registro fora dos padrões de Pessoa"
-                );
+                throw new IllegalArgumentException("Registro fora dos padrões de Pessoa");
             }
 
             Pessoa pessoa = new Pessoa(
