@@ -51,6 +51,7 @@ public class Main {
             System.out.println("5 - Listar empréstimos ativos");
             System.out.println("6 - Listar histórico de empréstimos");
             System.out.println("7 - Consultar empréstimos de uma pessoa");
+            System.out.println("8 - Cadastrar novo item");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -66,15 +67,15 @@ public class Main {
 
                 switch (opcao) {
 
-                    case 1:
+                    case 1: {
                         servicoEmprestimos.exibirTodosItens();
                         break;
-
-                    case 2:
+                    }
+                    case 2: {
                         servicoEmprestimos.exibirItensDisponiveis();
                         break;
-
-                    case 3:
+                    }
+                    case 3: {
                         System.out.print("Informe o patrimônio do item: ");
                         String patrimonioEmprestimo = sc.nextLine();
 
@@ -85,8 +86,8 @@ public class Main {
 
                         System.out.println("Empréstimo realizado com sucesso!");
                         break;
-
-                    case 4:
+                    }
+                    case 4: {
                         System.out.print("Informe o patrimônio do item: ");
                         String patrimonioDevolucao = sc.nextLine();
 
@@ -94,16 +95,16 @@ public class Main {
 
                         System.out.println("Devolução registrada com sucesso!");
                         break;
-
-                    case 5:
+                    }
+                    case 5: {
                         servicoEmprestimos.exibirEmprestimosAtivos();
                         break;
-
-                    case 6:
+                    }
+                    case 6: {
                         servicoEmprestimos.exibirTodosEmprestimos();
                         break;
-
-                    case 7:
+                    }
+                    case 7: {
                         System.out.print(
                                 "Informe a matrícula da pessoa: "
                         );
@@ -126,7 +127,59 @@ public class Main {
                             servicoEmprestimos.exibirEmprestimosPessoa(pessoaEncontrada);
                         }
                         break;
+                    }
+                    case 8: {
+                            System.out.println("\n===== CADASTRAR NOVO ITEM =====");
+                            System.out.println("1 - Notebook");
+                            System.out.println("2 - Projetor");
+                            System.out.println("3 - Kit de componentes");
+                            System.out.print("Escolha o tipo: ");
 
+                            int tipoEscolhido;
+                            
+                            try {
+                                tipoEscolhido = Integer.parseInt(sc.nextLine());
+                            }  catch (NumberFormatException e) {
+                                System.out.println("Digite uma opção numérica válida.");
+                                break;
+                            }
+
+                            String tipoItem;
+
+                            switch (tipoEscolhido) {
+                                case 1:
+                                    tipoItem = "Notebook";
+                                    break;
+
+                                case 2:
+                                    tipoItem = "Projetor";
+                                    break;
+
+                                case 3:
+                                    tipoItem = "Kit de componentes";
+                                    break;
+
+                                default:
+                                    System.out.println("Tipo inválido.");
+                                    break;
+                            }
+
+                            if (tipoEscolhido < 1 || tipoEscolhido > 3) {
+                                break;
+                            }
+
+                            System.out.print("Informe o patrimônio: ");
+                            String novoPatrimonio = sc.nextLine();
+
+                            System.out.print("Informe a descrição: ");
+                            String novaDescricao = sc.nextLine();
+
+                            ItemLaboratorio novoItem = conversorItensLaboratorio.criarItem(tipoItem, novoPatrimonio, novaDescricao);
+
+                            servicoEmprestimos.cadastrarItem(novoItem);
+                            System.out.println("Item cadastrado com sucesso!");
+                            break;
+                    }
                     case 0:
                         System.out.println("Encerrando o sistema...");
                         break;
