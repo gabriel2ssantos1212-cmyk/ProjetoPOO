@@ -17,6 +17,16 @@ public abstract class ItemLaboratorio {
         this.regraMulta = regraMulta;
 
     }
+
+    @Override
+    public String toString(){
+        return "Tipo: " + getClass().getSimpleName() +
+                "\nPatrimônio: " + patrimonio +
+                "\nDescrição: " + descricao +
+                "\nPrazo de Empréstimo: " + obterPrazo() + " dias" +
+                "\nRegra de Multa: " + regraMulta.obterDescricao();
+    }
+
     public String getPatrimonio() {
         return patrimonio;
     }

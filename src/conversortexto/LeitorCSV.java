@@ -2,7 +2,7 @@ package conversortexto;
 import java.io.*;
 import java.util.*;
 
-public class CsvReader {
+public class LeitorCSV {
 
     public ArrayList<String[]> ler(File arquivo) throws IOException {
 

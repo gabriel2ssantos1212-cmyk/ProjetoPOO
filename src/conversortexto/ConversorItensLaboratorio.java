@@ -33,7 +33,7 @@ public class ConversorItensLaboratorio {
     public ArrayList<itens.ItemLaboratorio> carregar(File arquivo)
             throws IOException {
 
-        CsvReader leitor = new CsvReader();
+        LeitorCSV leitor = new LeitorCSV();
 
         ArrayList<String[]> registros = leitor.ler(arquivo);
         ArrayList<itens.ItemLaboratorio> itensLaboratorio = new ArrayList<>();

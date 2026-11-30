@@ -9,8 +9,8 @@ public class Emprestimo {
 
     private final ItemLaboratorio itemLaboratorio;
     private final Pessoa pessoaDevedora;
-    private LocalDate dataEmprestimo;
-    private LocalDate dataPrevista;
+    private final LocalDate dataEmprestimo;
+    private final LocalDate dataPrevista;
     private LocalDate dataDevolucao;
     private double valorMulta;
 
@@ -30,7 +30,7 @@ public class Emprestimo {
     public int calcularDiasAtraso() {
         LocalDate dataReferencia;
 
-        if(dataDevolucao != null) {
+        if(estaDevolvido()) {
             dataReferencia = dataDevolucao;
         }
         else {
@@ -46,8 +46,22 @@ public class Emprestimo {
         return 0;
     }
 
+    @Override
+    public String toString() {
+        return
+                "\nItem Emprestado:\n" + itemLaboratorio + "\n" +
+                "\nResponsável: (" + pessoaDevedora + ")" +
+                "\nData do empréstimo: " + dataEmprestimo +
+                "\nData prevista para devolução: " + dataPrevista +
+                "\nData de devolução: " +
+                (estaDevolvido() ? dataDevolucao : "Pendente") +
+                "\nSituação: " + (estaDevolvido() ? "Devolvido" : "Em andamento") +
+                "\nDias de atraso: " + calcularDiasAtraso() +
+                "\nValor da multa: R$ " + String.format("%.2f", valorMulta);
+    }
+
     public void registrarDevolucao() {
-        if(dataDevolucao != null) {
+        if(estaDevolvido()) {
             throw new IllegalStateException(
                 "Este empréstimo já foi devolvido."
             );

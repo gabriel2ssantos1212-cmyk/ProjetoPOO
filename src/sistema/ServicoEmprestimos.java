@@ -8,7 +8,8 @@ public class ServicoEmprestimos {
     private final ArrayList<Pessoa> listaPessoas;
     private final ArrayList<Emprestimo> listaEmprestimos;
 
-    public ServicoEmprestimos(ArrayList<ItemLaboratorio> listaItens, ArrayList<Pessoa> listaPessoas) {
+    public ServicoEmprestimos(ArrayList<ItemLaboratorio> listaItens,
+                              ArrayList<Pessoa> listaPessoas) {
 
         if(listaItens == null || listaPessoas == null){
           throw new IllegalArgumentException(
@@ -68,7 +69,7 @@ public class ServicoEmprestimos {
         return null;
     }
 
-    public Emprestimo realizarEmprestimo(String patrimonio, String matricula) {
+    public void realizarEmprestimo(String patrimonio, String matricula) {
 
         ItemLaboratorio item = buscarItem(patrimonio);
         Pessoa pessoa = buscarPessoa(matricula);
@@ -82,10 +83,9 @@ public class ServicoEmprestimos {
         Emprestimo emprestimo = new Emprestimo(item, pessoa);
         listaEmprestimos.add(emprestimo);
 
-        return emprestimo;
     }
 
-    public Emprestimo registrarDevolucao(String patrimonio) {
+    public void registrarDevolucao(String patrimonio) {
 
         ItemLaboratorio item = buscarItem(patrimonio);
 
@@ -99,7 +99,6 @@ public class ServicoEmprestimos {
 
         emprestimo.registrarDevolucao();
 
-        return emprestimo;
     }
 
     public ArrayList<Emprestimo> listarEmprestimosAtivos() {
@@ -146,6 +145,68 @@ public class ServicoEmprestimos {
     }
 
     public ArrayList<Emprestimo> listarTodosEmprestimos() {
-        return new ArrayList<>(listaEmprestimos);
+        return listaEmprestimos;
     }
+
+    public void exibirTodosEmprestimos(){
+
+        for(Emprestimo emprestimo : listaEmprestimos){
+
+            System.out.println(emprestimo + "\n");
+
+        }
+
+    }
+
+    public void exibirEmprestimosAtivos(){
+
+        for(Emprestimo emprestimo : listarEmprestimosAtivos()){
+
+            System.out.println(emprestimo + "\n");
+
+        }
+
+    }
+
+    public void exibirEmprestimosPessoa(Pessoa pessoa){
+
+        ArrayList<Emprestimo> emprestimosPessoa = listarTodosEmprestimos(pessoa);
+
+        if(emprestimosPessoa.isEmpty()){
+
+            System.out.println("Essa pessoa não tem nenhum empréstimo ativo" + "\n");
+            return;
+
+        }
+
+        for(Emprestimo emprestimo : emprestimosPessoa){
+
+            System.out.println(emprestimo + "\n");
+
+        }
+
+    }
+
+    public void exibirTodosItens(){
+
+        for(ItemLaboratorio item : listaItens){
+
+            System.out.println(item + "\n");
+
+        }
+
+    }
+
+    public void exibirItensDisponiveis(){
+
+        for(ItemLaboratorio item : listarItensDisponiveis()){
+
+            System.out.println(item + "\n");
+
+        }
+
+    }
+
+
+
 }

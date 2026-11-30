@@ -10,7 +10,7 @@ public class ConversorPessoas {
     public ArrayList<Pessoa> carregar(File arquivo)
             throws IOException {
 
-        CsvReader leitor = new CsvReader();
+        LeitorCSV leitor = new LeitorCSV();
 
         ArrayList<String[]> registros = leitor.ler(arquivo);
         ArrayList<Pessoa> pessoas = new ArrayList<>();

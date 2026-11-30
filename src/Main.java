@@ -1,5 +1,6 @@
 import conversortexto.*;
 import itens.*;
+import sistema.ServicoEmprestimos;
 import usuarios.*;
 
 import java.io.File;
@@ -19,8 +20,8 @@ public class Main {
         ConversorItensLaboratorio conversorItensLaboratorio =
                 new ConversorItensLaboratorio();
 
-        ArrayList<Pessoa> listaPessoas;
-        ArrayList<ItemLaboratorio> listaItensLaboratorio;
+        ArrayList<Pessoa> listaPessoas = new ArrayList<>();
+        ArrayList<ItemLaboratorio> listaItensLaboratorio = new ArrayList<>();
 
         try {
 
@@ -35,5 +36,15 @@ public class Main {
         } catch (IOException | IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+
+        ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(
+                listaItensLaboratorio,
+                listaPessoas
+        );
+
+        servicoEmprestimos.exibirTodosItens();
+        servicoEmprestimos.realizarEmprestimo("PAT-1001","202615029001");
+        servicoEmprestimos.exibirTodosEmprestimos();
+
     }
 }
