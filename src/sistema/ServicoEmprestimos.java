@@ -191,6 +191,20 @@ public class ServicoEmprestimos {
 
     }
 
+    public void cadastrarItem(ItemLaboratorio novoItem) {
 
+        if (novoItem == null) {
+            throw new IllegalArgumentException("O item informado é obrigatório.");
+        }
 
+        for (ItemLaboratorio item : listaItens) {
+
+            if (item.getPatrimonio().trim().equalsIgnoreCase(novoItem.getPatrimonio().trim())) {
+
+                throw new IllegalArgumentException("Já existe um item cadastrado com o patrimônio " + novoItem.getPatrimonio());
+            }
+        }
+
+        listaItens.add(novoItem);
+    }
 }

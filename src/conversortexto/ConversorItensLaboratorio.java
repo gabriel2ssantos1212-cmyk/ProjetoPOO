@@ -49,4 +49,27 @@ public class ConversorItensLaboratorio {
 
         return itensLaboratorio;
     }
+
+    public ItemLaboratorio criarItem(
+        String tipo,
+        String patrimonio,
+        String descricao) {
+
+        String tipoNormalizado = tipo.trim().toUpperCase();
+
+        switch (tipoNormalizado) {
+
+            case "NOTEBOOK":
+                return new Notebook(patrimonio, descricao);
+
+            case "PROJETOR":
+                return new Projetor(patrimonio, descricao);
+
+            case "KIT DE COMPONENTES":
+                return new KitComponentes(patrimonio, descricao);
+
+            default:
+                throw new IllegalArgumentException("Tipo de item inválido: " + tipo);
+        }
+    }
 }
