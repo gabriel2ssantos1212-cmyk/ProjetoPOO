@@ -12,7 +12,7 @@ public class MultaProgressiva implements RegraMulta {
 
     @Override
     public String obterDescricao() {
-        return "R$ " + valorInicialMulta + "aumentando de "+ razaoAumentoMulta + " por dia";
+        return "R$ " + valorInicialMulta + " aumentando de "+ razaoAumentoMulta + " por dia";
     }
 
     @Override

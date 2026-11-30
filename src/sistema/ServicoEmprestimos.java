@@ -158,7 +158,7 @@ public class ServicoEmprestimos {
 
         if(emprestimosPessoa.isEmpty()){
 
-            System.out.println("Essa pessoa não tem nenhum empréstimo ativo" + "\n");
+            System.out.println("Essa pessoa não possui empréstimos registrados." + "\n");
             return;
 
         }
