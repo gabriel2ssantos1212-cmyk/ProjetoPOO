@@ -37,11 +37,6 @@ public class Main {
 
         ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(listaItensLaboratorio, listaPessoas);
 
-        System.out.println("===== TESTE DE CARREGAMENTO =====");
-        System.out.println("Pessoas carregadas: " + listaPessoas.size());
-        System.out.println("Itens carregados: " + listaItensLaboratorio.size());
-        System.out.println("=================================");
-
         Scanner sc = new Scanner(System.in);
 
         int opcao = -1;
