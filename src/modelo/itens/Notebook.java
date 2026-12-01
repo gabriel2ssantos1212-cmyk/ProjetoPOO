@@ -1,6 +1,6 @@
-package itens;
+package modelo.itens;
 
-import multas.MultaFixa;
+import modelo.multas.MultaFixa;
 
 public class Notebook extends ItemLaboratorio {
 

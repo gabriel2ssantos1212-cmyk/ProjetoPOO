@@ -1,4 +1,4 @@
-package sistema;
+package modelo.excecoes;
 
 public class ItemJaEmprestadoException extends RuntimeException{
     

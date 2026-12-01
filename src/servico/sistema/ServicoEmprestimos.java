@@ -1,22 +1,32 @@
-package sistema;
+package servico.sistema;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
-import itens.ItemLaboratorio;
-import usuarios.Pessoa;
+
+import modelo.Emprestimo;
+import modelo.itens.ItemLaboratorio;
+import modelo.Pessoa;
+import modelo.excecoes.ItemJaEmprestadoException;
+import persistencia.RepositorioEmprestimos;
+import servico.manipuladorestexto.EscritorCSV;
 
 public class ServicoEmprestimos {
     private final ArrayList<ItemLaboratorio> listaItens;
     private final ArrayList<Pessoa> listaPessoas;
     private final ArrayList<Emprestimo> listaEmprestimos;
+    private final RepositorioEmprestimos repositorio;
 
     public ServicoEmprestimos(ArrayList<ItemLaboratorio> listaItens,
-                              ArrayList<Pessoa> listaPessoas) {
+                              ArrayList<Pessoa> listaPessoas,
+                              RepositorioEmprestimos repositorio) {
 
         if(listaItens == null || listaPessoas == null){
-          throw new IllegalArgumentException("As listas de itens e pessoas são obrigatórias.");
+          throw new IllegalArgumentException("As listas de modelo.usuarios.itens e pessoas são obrigatórias.");
         }
         this.listaItens = listaItens;
         this.listaPessoas = listaPessoas;
         this.listaEmprestimos = new ArrayList<>();
+        this.repositorio = repositorio;
     }
 
     private ItemLaboratorio buscarItem(String patrimonio) {
@@ -128,10 +138,6 @@ public class ServicoEmprestimos {
         return emprestimosPessoa;
     }
 
-    public ArrayList<Emprestimo> listarTodosEmprestimos() {
-        return listaEmprestimos;
-    }
-
     public void exibirTodosEmprestimos(){
 
         for(Emprestimo emprestimo : listaEmprestimos){
@@ -199,12 +205,66 @@ public class ServicoEmprestimos {
 
         for (ItemLaboratorio item : listaItens) {
 
-            if (item.getPatrimonio().trim().equalsIgnoreCase(novoItem.getPatrimonio().trim())) {
+            if (item.getPatrimonio().trim().equalsIgnoreCase(
+                    novoItem.getPatrimonio().trim())
+            ) {
 
-                throw new IllegalArgumentException("Já existe um item cadastrado com o patrimônio " + novoItem.getPatrimonio());
+                throw new IllegalArgumentException(
+                        "Já existe um item cadastrado com o patrimônio " +
+                                novoItem.getPatrimonio());
             }
         }
 
-        listaItens.add(novoItem);
+        File arquivo = new File("src/persistencia/acervo.csv");
+
+        try {
+
+            listaItens.add(novoItem);
+            EscritorCSV.escrever(arquivo, novoItem);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao cadastrar item no arquivo CSV.", e);
+        }
+
     }
+
+    public void cadastrarPessoa(Pessoa novaPessoa) {
+
+        if (novaPessoa == null) {
+            throw new IllegalArgumentException("A pessoa informada é obrigatória.");
+        }
+
+        for (Pessoa pessoa : listaPessoas) {
+
+            if (pessoa.getMatricula().trim().equalsIgnoreCase(
+                    novaPessoa.getMatricula().trim())
+            ) {
+
+                throw new IllegalArgumentException(
+                        "Já existe uma pessoa cadastrada com a matrícula " +
+                                novaPessoa.getMatricula());
+            }
+        }
+
+        File arquivo = new File("src/persistencia/pessoas.csv");
+
+        try {
+
+            listaPessoas.add(novaPessoa);
+            EscritorCSV.escrever(arquivo, novaPessoa);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao cadastrar pessoa no arquivo CSV.", e);
+        }
+
+    }
+    public double calcularTotalMultas() {
+        double total = 0.0;
+
+        for (Emprestimo emprestimo : listaEmprestimos) {
+            total += emprestimo.getValorMulta();
+        }
+        return total;
+    }
+
 }

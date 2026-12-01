@@ -1,8 +1,12 @@
 
-import conversortexto.*;
-import itens.*;
-import sistema.*;
-import usuarios.*;
+import modelo.Pessoa;
+import modelo.itens.ItemLaboratorio;
+import modelo.excecoes.ItemJaEmprestadoException;
+import persistencia.RepositorioEmprestimos;
+import persistencia.RepositorioEmprestimosCSV;
+import servico.sistema.ServicoEmprestimos;
+import servico.manipuladorestexto.ConversorItensLaboratorio;
+import servico.manipuladorestexto.ConversorPessoas;
 
 import java.io.File;
 import java.io.IOException;
@@ -13,15 +17,16 @@ public class Main {
 
     public static void main(String[] args) {
 
-        File pessoas = new File("src/sistema/pessoas.csv");
-        File acervo = new File("src/sistema/acervo.csv");
+        File pessoas = new File("src/persistencia/pessoas.csv");
+        File acervo = new File("src/persistencia/acervo.csv");
+        File arquivoEmprestimo = new File("src/persistencia/emprestimos.csv");
 
         ConversorPessoas conversorPessoas = new ConversorPessoas();
 
         ConversorItensLaboratorio conversorItensLaboratorio = new ConversorItensLaboratorio();
 
         ArrayList<Pessoa> listaPessoas;
-        ArrayList<itens.ItemLaboratorio> listaItensLaboratorio;
+        ArrayList<ItemLaboratorio> listaItensLaboratorio;
 
         try {
             listaPessoas = conversorPessoas.carregar(pessoas);
@@ -35,7 +40,13 @@ public class Main {
             return;
         }
 
-        ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(listaItensLaboratorio, listaPessoas);
+        RepositorioEmprestimos repositorio =
+                new RepositorioEmprestimosCSV(arquivoEmprestimo);
+        ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(
+                listaItensLaboratorio,
+                listaPessoas,
+                repositorio);
+
 
         Scanner sc = new Scanner(System.in);
 
@@ -45,13 +56,14 @@ public class Main {
 
             System.out.println("\n===== CONTROLE DE EMPRÉSTIMOS =====");
             System.out.println("1 - Listar todos os itens");
-            System.out.println("2 - Listar itens disponíveis");
+            System.out.println("2 - Listar todos os itens disponíveis");
             System.out.println("3 - Realizar empréstimo");
             System.out.println("4 - Registrar devolução");
             System.out.println("5 - Listar empréstimos ativos");
             System.out.println("6 - Listar histórico de empréstimos");
             System.out.println("7 - Consultar empréstimos de uma pessoa");
             System.out.println("8 - Cadastrar novo item");
+            System.out.println("9 - Cadastrar nova pessoa");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -144,7 +156,7 @@ public class Main {
                                 break;
                             }
 
-                            String tipoItem;
+                            String tipoItem = null;
 
                             switch (tipoEscolhido) {
                                 case 1:
@@ -164,6 +176,10 @@ public class Main {
                                     break;
                             }
 
+                            if(tipoItem == null){
+                                break;
+                            }
+
                             if (tipoEscolhido < 1 || tipoEscolhido > 3) {
                                 break;
                             }
@@ -174,14 +190,30 @@ public class Main {
                             System.out.print("Informe a descrição: ");
                             String novaDescricao = sc.nextLine();
 
-                            ItemLaboratorio novoItem = conversorItensLaboratorio.criarItem(tipoItem, novoPatrimonio, novaDescricao);
+                            ItemLaboratorio novoItem = conversorItensLaboratorio.criarItem(
+                                    tipoItem, novoPatrimonio, novaDescricao);
 
                             servicoEmprestimos.cadastrarItem(novoItem);
                             System.out.println("Item cadastrado com sucesso!");
                             break;
                     }
+                    case 9:
+                        System.out.println("\n===== CADASTRAR NOVA PESSOA =====");
+                        System.out.print("Digite a matrícula: ");
+                        String novaMatricula = sc.nextLine();
+
+                        System.out.print("Digite o nome: ");
+                        String novoNome = sc.nextLine();
+
+                        Pessoa novaPessoa = conversorPessoas.criarPessoa(novaMatricula,novoNome);
+
+                        servicoEmprestimos.cadastrarPessoa(novaPessoa);
+                        System.out.println("Pessoa cadastrada com sucesso!");
+                        break;
+
+
                     case 0:
-                        System.out.println("Encerrando o sistema...");
+                        System.out.println("Encerrando o servico.sistema...");
                         break;
 
                     default:

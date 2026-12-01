@@ -1,8 +1,8 @@
-package sistema;
+package modelo;
 
 import java.time.LocalDate;
-import itens.ItemLaboratorio;
-import usuarios.Pessoa;
+
+import modelo.itens.ItemLaboratorio;
 
 public class Emprestimo {
 

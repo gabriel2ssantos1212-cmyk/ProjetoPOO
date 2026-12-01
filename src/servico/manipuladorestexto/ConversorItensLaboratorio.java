@@ -1,6 +1,9 @@
-package conversortexto;
+package servico.manipuladorestexto;
 
-import itens.*;
+import modelo.itens.ItemLaboratorio;
+import modelo.itens.KitComponentes;
+import modelo.itens.Notebook;
+import modelo.itens.Projetor;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,13 +31,11 @@ public class ConversorItensLaboratorio {
         }
     }
 
-    public ArrayList<itens.ItemLaboratorio> carregar(File arquivo)
+    public ArrayList<ItemLaboratorio> carregar(File arquivo)
             throws IOException {
 
-        LeitorCSV leitor = new LeitorCSV();
-
-        ArrayList<String[]> registros = leitor.ler(arquivo);
-        ArrayList<itens.ItemLaboratorio> itensLaboratorio = new ArrayList<>();
+        ArrayList<String[]> registros = LeitorCSV.ler(arquivo);
+        ArrayList<ItemLaboratorio> itensLaboratorio = new ArrayList<>();
 
         for (String[] registro : registros) {
 

@@ -1,10 +1,10 @@
-package conversortexto;
+package servico.manipuladorestexto;
 import java.io.*;
 import java.util.*;
 
 public class LeitorCSV {
 
-    public ArrayList<String[]> ler(File arquivo) throws IOException {
+    public static ArrayList<String[]> ler(File arquivo) throws IOException {
 
         ArrayList<String[]> registros = new ArrayList<>();
 

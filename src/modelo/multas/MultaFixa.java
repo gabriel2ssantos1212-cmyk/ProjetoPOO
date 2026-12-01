@@ -1,4 +1,4 @@
-package multas;
+package modelo.multas;
 
 public class MultaFixa implements RegraMulta {
 
@@ -10,7 +10,7 @@ public class MultaFixa implements RegraMulta {
 
     @Override
     public String obterDescricao(){
-        return "R$" + valorInicialMulta + " por dia";
+        return "R$" + String.format("%.2f", valorInicialMulta) + " por dia";
     }
 
     @Override

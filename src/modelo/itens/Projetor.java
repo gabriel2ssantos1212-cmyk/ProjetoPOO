@@ -1,6 +1,6 @@
-package itens;
+package modelo.itens;
 
-import multas.MultaProgressiva;
+import modelo.multas.MultaProgressiva;
 
 public class Projetor extends ItemLaboratorio {
 
