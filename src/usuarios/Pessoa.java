@@ -10,6 +10,14 @@ public class Pessoa {
         this.nome = nome;
     }
 
+    @Override
+    public String toString(){
+
+        return "Matrícula: " + matricula +
+                "\nNome: " + nome;
+
+    }
+
     public String getMatricula() {
         return matricula;
     }

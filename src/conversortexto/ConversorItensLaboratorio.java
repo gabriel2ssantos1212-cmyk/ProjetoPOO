@@ -6,8 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-//requer maior atenção
-
 public class ConversorItensLaboratorio {
 
     private ItemLaboratorio traduzirItem(String[] registro) {
@@ -33,7 +31,7 @@ public class ConversorItensLaboratorio {
     public ArrayList<itens.ItemLaboratorio> carregar(File arquivo)
             throws IOException {
 
-        CsvReader leitor = new CsvReader();
+        LeitorCSV leitor = new LeitorCSV();
 
         ArrayList<String[]> registros = leitor.ler(arquivo);
         ArrayList<itens.ItemLaboratorio> itensLaboratorio = new ArrayList<>();
@@ -41,9 +39,7 @@ public class ConversorItensLaboratorio {
         for (String[] registro : registros) {
 
             if (registro.length != 3) {
-                throw new IllegalArgumentException(
-                        "Registro fora dos padrões de ItemLaboratorio"
-                );
+                throw new IllegalArgumentException("Registro fora dos padrões de ItemLaboratorio");
             }
 
             ItemLaboratorio novoItemLaboratorio = traduzirItem(registro);
@@ -52,5 +48,28 @@ public class ConversorItensLaboratorio {
         }
 
         return itensLaboratorio;
+    }
+
+    public ItemLaboratorio criarItem(
+        String tipo,
+        String patrimonio,
+        String descricao) {
+
+        String tipoNormalizado = tipo.trim().toUpperCase();
+
+        switch (tipoNormalizado) {
+
+            case "NOTEBOOK":
+                return new Notebook(patrimonio, descricao);
+
+            case "PROJETOR":
+                return new Projetor(patrimonio, descricao);
+
+            case "KIT DE COMPONENTES":
+                return new KitComponentes(patrimonio, descricao);
+
+            default:
+                throw new IllegalArgumentException("Tipo de item inválido: " + tipo);
+        }
     }
 }

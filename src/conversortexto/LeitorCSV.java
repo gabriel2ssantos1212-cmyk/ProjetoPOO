@@ -2,14 +2,13 @@ package conversortexto;
 import java.io.*;
 import java.util.*;
 
-public class CsvReader {
+public class LeitorCSV {
 
     public ArrayList<String[]> ler(File arquivo) throws IOException {
 
         ArrayList<String[]> registros = new ArrayList<>();
 
-        try (BufferedReader leitor =
-                     new BufferedReader(new FileReader(arquivo))) {
+        try (BufferedReader leitor = new BufferedReader(new FileReader(arquivo))) {
 
             String linha;
 
