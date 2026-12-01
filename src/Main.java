@@ -2,8 +2,6 @@
 import modelo.Pessoa;
 import modelo.itens.ItemLaboratorio;
 import modelo.excecoes.ItemJaEmprestadoException;
-import persistencia.RepositorioEmprestimos;
-import persistencia.RepositorioEmprestimosCSV;
 import servico.sistema.ServicoEmprestimos;
 import servico.manipuladorestexto.ConversorItensLaboratorio;
 import servico.manipuladorestexto.ConversorPessoas;
@@ -17,9 +15,8 @@ public class Main {
 
     public static void main(String[] args) {
 
-        File pessoas = new File("src/persistencia/pessoas.csv");
-        File acervo = new File("src/persistencia/acervo.csv");
-        File arquivoEmprestimo = new File("src/persistencia/emprestimos.csv");
+        File pessoas = new File("dados/pessoas.csv");
+        File acervo = new File("dados/acervo.csv");
 
         ConversorPessoas conversorPessoas = new ConversorPessoas();
 
@@ -40,12 +37,11 @@ public class Main {
             return;
         }
 
-        RepositorioEmprestimos repositorio =
-                new RepositorioEmprestimosCSV(arquivoEmprestimo);
+
         ServicoEmprestimos servicoEmprestimos = new ServicoEmprestimos(
                 listaItensLaboratorio,
-                listaPessoas,
-                repositorio);
+                listaPessoas
+                );
 
 
         Scanner sc = new Scanner(System.in);
@@ -64,6 +60,8 @@ public class Main {
             System.out.println("7 - Consultar empréstimos de uma pessoa");
             System.out.println("8 - Cadastrar novo item");
             System.out.println("9 - Cadastrar nova pessoa");
+            System.out.println("10 - Exibir valor total de multas");
+            System.out.println("11 - Exibir todos os usuários");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -190,14 +188,21 @@ public class Main {
                             System.out.print("Informe a descrição: ");
                             String novaDescricao = sc.nextLine();
 
+                            if(novaDescricao.isBlank() || novoPatrimonio.isBlank()){
+
+                                System.out.println("Digite informações válidas!");
+                                break;
+
+                            }
+
                             ItemLaboratorio novoItem = conversorItensLaboratorio.criarItem(
                                     tipoItem, novoPatrimonio, novaDescricao);
 
-                            servicoEmprestimos.cadastrarItem(novoItem);
+                            servicoEmprestimos.cadastrarItem(novoItem, acervo);
                             System.out.println("Item cadastrado com sucesso!");
                             break;
                     }
-                    case 9:
+                    case 9: {
                         System.out.println("\n===== CADASTRAR NOVA PESSOA =====");
                         System.out.print("Digite a matrícula: ");
                         String novaMatricula = sc.nextLine();
@@ -205,11 +210,36 @@ public class Main {
                         System.out.print("Digite o nome: ");
                         String novoNome = sc.nextLine();
 
+                        if(novoNome.isBlank() || novaMatricula.isBlank()){
+
+                            System.out.println("Digite informações válidas!");
+                            break;
+
+                        }
+
                         Pessoa novaPessoa = conversorPessoas.criarPessoa(novaMatricula,novoNome);
 
-                        servicoEmprestimos.cadastrarPessoa(novaPessoa);
+                        servicoEmprestimos.cadastrarPessoa(novaPessoa,pessoas);
                         System.out.println("Pessoa cadastrada com sucesso!");
                         break;
+                    }
+
+                    case 10: {
+
+                        double totalMultas = servicoEmprestimos.calcularTotalMultas();
+                        System.out.println(
+                                "O valor total de multas pendentes no sistema é: R$" + String.format("%.2f",totalMultas)
+                        );
+                        break;
+
+                    }
+
+                    case 11: {
+
+                        servicoEmprestimos.exibirTodasPessoas();
+                        break;
+
+                    }
 
 
                     case 0:

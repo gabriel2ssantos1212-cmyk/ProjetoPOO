@@ -7,18 +7,15 @@ import modelo.Emprestimo;
 import modelo.itens.ItemLaboratorio;
 import modelo.Pessoa;
 import modelo.excecoes.ItemJaEmprestadoException;
-import persistencia.RepositorioEmprestimos;
 import servico.manipuladorestexto.EscritorCSV;
 
 public class ServicoEmprestimos {
     private final ArrayList<ItemLaboratorio> listaItens;
     private final ArrayList<Pessoa> listaPessoas;
     private final ArrayList<Emprestimo> listaEmprestimos;
-    private final RepositorioEmprestimos repositorio;
 
     public ServicoEmprestimos(ArrayList<ItemLaboratorio> listaItens,
-                              ArrayList<Pessoa> listaPessoas,
-                              RepositorioEmprestimos repositorio) {
+                              ArrayList<Pessoa> listaPessoas) {
 
         if(listaItens == null || listaPessoas == null){
           throw new IllegalArgumentException("As listas de modelo.usuarios.itens e pessoas são obrigatórias.");
@@ -26,7 +23,6 @@ public class ServicoEmprestimos {
         this.listaItens = listaItens;
         this.listaPessoas = listaPessoas;
         this.listaEmprestimos = new ArrayList<>();
-        this.repositorio = repositorio;
     }
 
     private ItemLaboratorio buscarItem(String patrimonio) {
@@ -140,6 +136,11 @@ public class ServicoEmprestimos {
 
     public void exibirTodosEmprestimos(){
 
+        if(listaEmprestimos.isEmpty()){
+            System.out.println("Nenhum Empréstimo registrado..");
+            return;
+        }
+
         for(Emprestimo emprestimo : listaEmprestimos){
 
             System.out.println(emprestimo + "\n");
@@ -149,6 +150,13 @@ public class ServicoEmprestimos {
     }
 
     public void exibirEmprestimosAtivos(){
+
+        if(listarEmprestimosAtivos().isEmpty()){
+
+            System.out.println("Nenhum Empréstimo Ativo..");
+            return;
+
+        }
 
         for(Emprestimo emprestimo : listarEmprestimosAtivos()){
 
@@ -197,7 +205,17 @@ public class ServicoEmprestimos {
 
     }
 
-    public void cadastrarItem(ItemLaboratorio novoItem) {
+    public void exibirTodasPessoas(){
+
+        for(Pessoa pessoa : listaPessoas){
+
+            System.out.println(pessoa + "\n");
+
+        }
+
+    }
+
+    public void cadastrarItem(ItemLaboratorio novoItem, File arquivoItens) {
 
         if (novoItem == null) {
             throw new IllegalArgumentException("O item informado é obrigatório.");
@@ -215,12 +233,10 @@ public class ServicoEmprestimos {
             }
         }
 
-        File arquivo = new File("src/persistencia/acervo.csv");
-
         try {
 
             listaItens.add(novoItem);
-            EscritorCSV.escrever(arquivo, novoItem);
+            EscritorCSV.escrever(arquivoItens, novoItem);
 
         } catch (IOException e) {
             throw new RuntimeException("Erro ao cadastrar item no arquivo CSV.", e);
@@ -228,7 +244,7 @@ public class ServicoEmprestimos {
 
     }
 
-    public void cadastrarPessoa(Pessoa novaPessoa) {
+    public void cadastrarPessoa(Pessoa novaPessoa, File arquivoPessoas) {
 
         if (novaPessoa == null) {
             throw new IllegalArgumentException("A pessoa informada é obrigatória.");
@@ -246,12 +262,10 @@ public class ServicoEmprestimos {
             }
         }
 
-        File arquivo = new File("src/persistencia/pessoas.csv");
-
         try {
 
             listaPessoas.add(novaPessoa);
-            EscritorCSV.escrever(arquivo, novaPessoa);
+            EscritorCSV.escrever(arquivoPessoas, novaPessoa);
 
         } catch (IOException e) {
             throw new RuntimeException("Erro ao cadastrar pessoa no arquivo CSV.", e);
