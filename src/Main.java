@@ -20,7 +20,7 @@ public class Main {
                 new ConversorItensLaboratorio();
 
         ArrayList<Pessoa> listaPessoas;
-        ArrayList<ItemLaboratorio> listaItensLaboratorio;
+        ArrayList<itens.ItemLaboratorio> listaItensLaboratorio;
 
         try {
 
