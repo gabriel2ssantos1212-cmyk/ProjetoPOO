@@ -5,11 +5,11 @@ public class Pessoa {
     private String matricula;
     private String nome;
 
-    public Pessoa(String matricula, String nome) {
-        this(matricula, nome, "");
+    public Pessoa(String matricula) {
+        this(matricula, "Não informado");
     }
 
-    public Pessoa(String matricula, String nome, String email) {
+    public Pessoa(String matricula, String nome) {
         setMatricula(matricula);
         setNome(nome);
     }
