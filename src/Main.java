@@ -210,14 +210,20 @@ public class Main {
                         System.out.print("Digite o nome: ");
                         String novoNome = sc.nextLine();
 
-                        if(novoNome.isBlank() || novaMatricula.isBlank()){
+                        if(novaMatricula.isBlank()){
 
-                            System.out.println("Digite informações válidas!");
+                            System.out.println("Digite uma matrícula válida!");
                             break;
 
                         }
 
-                        Pessoa novaPessoa = conversorPessoas.criarPessoa(novaMatricula,novoNome);
+                        Pessoa novaPessoa = null;
+
+                        if(novoNome.isBlank()){
+                            novaPessoa = conversorPessoas.criarPessoa(novaMatricula);
+                        } else {
+                            novaPessoa = conversorPessoas.criarPessoa(novaMatricula,novoNome);
+                        }
 
                         servicoEmprestimos.cadastrarPessoa(novaPessoa,pessoas);
                         System.out.println("Pessoa cadastrada com sucesso!");

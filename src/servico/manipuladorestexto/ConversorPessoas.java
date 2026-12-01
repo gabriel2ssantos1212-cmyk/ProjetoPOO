@@ -36,4 +36,10 @@ public class ConversorPessoas {
 
     }
 
+    public Pessoa criarPessoa(String matricula){
+
+        return new Pessoa(matricula);
+
+    }
+
 }
