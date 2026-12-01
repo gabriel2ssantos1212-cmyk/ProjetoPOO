@@ -1,4 +1,4 @@
-package multas;
+package modelo.multas;
 
 public class MultaIsenta implements RegraMulta {
 
@@ -9,6 +9,6 @@ public class MultaIsenta implements RegraMulta {
 
     @Override
     public String obterDescricao() {
-        return "R$"  + 0 +  " por dia";
+        return "R$"  + String.format("%.2f", 0.0) +  " por dia";
     }
 }

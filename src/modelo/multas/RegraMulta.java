@@ -1,4 +1,4 @@
-package multas;
+package modelo.multas;
 
 public interface RegraMulta {
 

@@ -1,4 +1,4 @@
-package multas;
+package modelo.multas;
 
 public class MultaProgressiva implements RegraMulta {
 
@@ -12,7 +12,7 @@ public class MultaProgressiva implements RegraMulta {
 
     @Override
     public String obterDescricao() {
-        return "R$ " + valorInicialMulta + " aumentando de "+ razaoAumentoMulta + " por dia";
+        return "R$" + String.format("%.2f", valorInicialMulta) + " aumentando em R$"+ String.format("%.2f", razaoAumentoMulta) + " por dia";
     }
 
     @Override

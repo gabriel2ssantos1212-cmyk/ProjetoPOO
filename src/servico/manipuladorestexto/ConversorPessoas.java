@@ -1,18 +1,16 @@
-package conversortexto;
+package servico.manipuladorestexto;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import usuarios.Pessoa;
+import modelo.Pessoa;
 
 public class ConversorPessoas {
 
     public ArrayList<Pessoa> carregar(File arquivo)
             throws IOException {
 
-        LeitorCSV leitor = new LeitorCSV();
-
-        ArrayList<String[]> registros = leitor.ler(arquivo);
+        ArrayList<String[]> registros = LeitorCSV.ler(arquivo);
         ArrayList<Pessoa> pessoas = new ArrayList<>();
 
         for (String[] registro : registros) {
@@ -31,4 +29,11 @@ public class ConversorPessoas {
 
         return pessoas;
     }
+
+    public Pessoa criarPessoa(String matricula, String nome){
+
+        return new Pessoa(matricula,nome);
+
+    }
+
 }

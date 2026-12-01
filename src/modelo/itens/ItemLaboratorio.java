@@ -1,6 +1,6 @@
-package itens;
+package modelo.itens;
 
-import multas.*;
+import modelo.multas.*;
 
 public abstract class ItemLaboratorio {
 

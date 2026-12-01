@@ -1,4 +1,4 @@
-package usuarios;
+package modelo;
 
 public class Pessoa {
 

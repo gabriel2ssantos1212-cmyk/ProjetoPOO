@@ -1,4 +1,4 @@
-# usuarios autorizadas a pegar itens emprestados
+# modelo.usuarios autorizadas a pegar modelo.usuarios.itens emprestados
 # Dados ficticios, criados apenas para o exercicio.
 # Uma linha por pessoa, com os campos separados por ponto e virgula.
 # Linhas que comecam com # sao comentarios e devem ser ignoradas pelo programa.
