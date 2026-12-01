@@ -9,7 +9,7 @@ public class RepositorioEmprestimosCSV
 
     private final File arquivo;
 
-    public RepositorioEmprestimosCSV(File Arquivo) {
+    public RepositorioEmprestimosCSV(File arquivo) {
         this.arquivo = arquivo;
     }
     @Override
