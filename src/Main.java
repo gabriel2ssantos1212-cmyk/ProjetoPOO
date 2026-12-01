@@ -63,7 +63,7 @@ public class Main {
             System.out.println("10 - Exibir valor total de multas");
             System.out.println("11 - Exibir todos os usuários");
             System.out.println("0 - Sair");
-            System.out.print("Escolha uma opção: ");
+            System.out.print("- Escolha uma opção: ");
 
             try {
                 opcao = Integer.parseInt(sc.nextLine());
