@@ -207,15 +207,15 @@ public class Main {
                         System.out.print("Digite a matrícula: ");
                         String novaMatricula = sc.nextLine();
 
-                        System.out.print("Digite o nome: ");
-                        String novoNome = sc.nextLine();
-
                         if(novaMatricula.isBlank()){
 
                             System.out.println("Digite uma matrícula válida!");
                             break;
 
                         }
+
+                        System.out.print("Digite o nome: ");
+                        String novoNome = sc.nextLine();
 
                         Pessoa novaPessoa = null;
 
