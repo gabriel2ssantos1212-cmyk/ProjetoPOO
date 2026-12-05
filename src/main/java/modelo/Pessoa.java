@@ -33,7 +33,7 @@ public class Pessoa {
     public void setMatricula(String matricula) {
         if (matricula == null || matricula.isBlank()) {
             throw new IllegalArgumentException(
-                    "A Matricula não pode ser vázia"
+                    "A Matricula não pode ser vázia!"
             );
         }
         this.matricula = matricula;
