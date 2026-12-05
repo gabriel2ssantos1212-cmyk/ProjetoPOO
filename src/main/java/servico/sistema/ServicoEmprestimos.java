@@ -58,7 +58,8 @@ public class ServicoEmprestimos {
     private Emprestimo buscarEmprestimo(String patrimonio) {
         for(Emprestimo emprestimo : listaEmprestimos) {
 
-            if(emprestimo.getItemLaboratorio().getPatrimonio().equals(patrimonio) && !emprestimo.estaDevolvido()){
+            if(emprestimo.getItemLaboratorio()
+                    .getPatrimonio().equals(patrimonio) && !emprestimo.estaDevolvido()){
                 return emprestimo;
             }
         }
@@ -110,12 +111,26 @@ public class ServicoEmprestimos {
         ArrayList<ItemLaboratorio> itensDisponiveis = new ArrayList<>();
 
         for(ItemLaboratorio item : listaItens) {
-            if(buscarEmprestimo(item.getPatrimonio()) == null) {
+            if(!itemJaEmprestado(item)) {
                 itensDisponiveis.add(item);
             }
         }
         return itensDisponiveis;
     }
+
+    public ArrayList<ItemLaboratorio> listarItensEmprestados() {
+
+        ArrayList<ItemLaboratorio> itensEmprestados = new ArrayList<>();
+
+        for(ItemLaboratorio item : listaItens) {
+            if(itemJaEmprestado(item)) {
+                itensEmprestados.add(item);
+            }
+        }
+        return itensEmprestados;
+    }
+
+
 
     public ArrayList<Emprestimo> listarTodosEmprestimos(Pessoa pessoa) {
 
@@ -140,6 +155,16 @@ public class ServicoEmprestimos {
 
     public ArrayList<ItemLaboratorio> getListaItens() {
         return new ArrayList<>(listaItens);
+    }
+
+    public ArrayList<Pessoa> getListaPessoas() {
+        return new ArrayList<>(listaPessoas);
+    }
+
+    public boolean itemJaEmprestado(ItemLaboratorio item){
+
+        return buscarEmprestimo(item.getPatrimonio()) != null;
+
     }
 
     public void exibirTodosEmprestimos(){

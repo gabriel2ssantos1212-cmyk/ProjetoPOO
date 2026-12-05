@@ -1,37 +1,38 @@
+
 package interfacegrafica;
 
+import interfacegrafica.Telas.*;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import modelo.itens.ItemLaboratorio;
 import servico.sistema.ServicoEmprestimos;
 
-public class MenuPrincipal extends BorderPane {
+public class MenuPrincipal extends VBox {
 
     private final ServicoEmprestimos servico;
-    private JanelaPrincipal janela;
+    private final JanelaPrincipal janela;
 
-    public MenuPrincipal(JanelaPrincipal janela, ServicoEmprestimos servico) {
+    public MenuPrincipal(JanelaPrincipal janela,
+                         ServicoEmprestimos servico) {
 
         this.servico = servico;
         this.janela = janela;
 
-        // Cria as duas partes principais
-        VBox menuLateral = criarMenuLateral();
-        GridPane gradeAcervo = criarGradeAcervo();
-
-        // Posiciona cada parte na janela
-        setLeft(menuLateral);
-        setCenter(gradeAcervo);
+        criarMenu();
     }
 
-    private VBox criarMenuLateral() {
+    private void criarMenu() {
 
         Label titulo = new Label("OPERAÇÕES");
 
-        Button btnItensDisponiveis = new Button("Itens disponíveis");
+        titulo.setStyle("""
+            -fx-font-size: 16px;
+            -fx-font-weight: bold;
+            -fx-text-fill: #263238;
+            """);
+
+        Button btnItensAcervo = new Button("Mostrar Acervo");
         Button btnRealizarEmprestimo = new Button("Realizar empréstimo");
         Button btnRegistrarDevolucao = new Button("Registrar devolução");
         Button btnEmprestimosAtivos = new Button("Empréstimos ativos");
@@ -39,15 +40,11 @@ public class MenuPrincipal extends BorderPane {
         Button btnEmprestimosPessoa = new Button("Empréstimos de uma pessoa");
         Button btnCadastrarItem = new Button("Cadastrar novo item");
         Button btnCadastrarPessoa = new Button("Cadastrar nova pessoa");
-        Button btnTotalMultas = new Button("Total de multas");
-        Button btnListarUsuarios = new Button("Listar todos os usuários");
         Button btnSair = new Button("Sair");
 
-        VBox menu = new VBox(12);
-
-        menu.getChildren().addAll(
+        getChildren().addAll(
                 titulo,
-                btnItensDisponiveis,
+                btnItensAcervo,
                 btnRealizarEmprestimo,
                 btnRegistrarDevolucao,
                 btnEmprestimosAtivos,
@@ -55,42 +52,89 @@ public class MenuPrincipal extends BorderPane {
                 btnEmprestimosPessoa,
                 btnCadastrarItem,
                 btnCadastrarPessoa,
-                btnTotalMultas,
-                btnListarUsuarios,
                 btnSair
         );
 
-        menu.setStyle("-fx-padding: 20px;");
+        setSpacing(12);
+        setPadding(new Insets(25, 15, 25, 20));
+        setPrefWidth(220);
 
-        return menu;
-    }
+        setStyle("""
+            -fx-background-color: #ffffff;
+            -fx-border-color: #dddddd;
+            -fx-border-width: 0 1 0 0;
+            """);
 
-    private GridPane criarGradeAcervo() {
+        // Padronização dos botões
+        for (javafx.scene.Node elemento : getChildren()) {
 
-        GridPane grade = new GridPane();
-
-        grade.setHgap(15);
-        grade.setVgap(10);
-        grade.setStyle("-fx-padding: 20px;");
-
-        // Cabeçalho da grade
-        grade.add(new Label("Patrimônio"), 0, 0);
-        grade.add(new Label("Tipo"), 1, 0);
-        grade.add(new Label("Descrição"), 2, 0);
-        grade.add(new Label("Situação"), 3, 0);
-
-        int linhaInicialItens = 1;
-
-        for(ItemLaboratorio item : servico.getListaItens()){
-
-            grade.add(new Label(item.toString()),0,linhaInicialItens);
-            linhaInicialItens++;
-
+            if (elemento instanceof Button botao) {
+                estilizarBotao(botao);
+            }
         }
 
-        // Os itens reais serão adicionados aqui,
-        // utilizando os dados fornecidos pelo serviço.
+        // Eventos
+        btnItensAcervo.setOnAction(event ->
+                janela.mostrarTela(new TelaAcervo(servico))
+        );
 
-        return grade;
+        btnRealizarEmprestimo.setOnAction(event ->
+                janela.mostrarTela(new TelaEmprestimo(servico,janela))
+        );
+
+
+
+        btnRegistrarDevolucao.setOnAction(event ->
+                janela.mostrarTela(new TelaDevolucao(servico,janela))
+        );
+
+        btnEmprestimosAtivos.setOnAction(event ->
+                janela.mostrarTela(new TelaEmprestimosAtivos(servico))
+        );
+
+        btnHistorico.setOnAction(event ->
+                janela.mostrarTela(new TelaHistorico(servico))
+        );
+
+        btnEmprestimosPessoa.setOnAction(event ->
+                janela.mostrarTela(new TelaEmprestimosPessoa(servico))
+        );
+
+    }
+
+    private void estilizarBotao(Button botao) {
+
+        botao.setPrefWidth(185);
+        botao.setPrefHeight(42);
+        botao.setMaxWidth(Double.MAX_VALUE);
+
+        botao.setStyle("""
+            -fx-font-size: 13px;
+            -fx-text-fill: #263238;
+            -fx-background-color: #f1f3f5;
+            -fx-background-radius: 7px;
+            -fx-cursor: hand;
+            """);
+
+        // Efeito ao passar o mouse
+        botao.setOnMouseEntered(event ->
+                botao.setStyle("""
+                    -fx-font-size: 13px;
+                    -fx-text-fill: white;
+                    -fx-background-color: #34495e;
+                    -fx-background-radius: 7px;
+                    -fx-cursor: hand;
+                    """)
+        );
+
+        botao.setOnMouseExited(event ->
+                botao.setStyle("""
+                    -fx-font-size: 13px;
+                    -fx-text-fill: #263238;
+                    -fx-background-color: #f1f3f5;
+                    -fx-background-radius: 7px;
+                    -fx-cursor: hand;
+                    """)
+        );
     }
 }
