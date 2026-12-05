@@ -134,6 +134,14 @@ public class ServicoEmprestimos {
         return emprestimosPessoa;
     }
 
+    public ArrayList<Emprestimo> getListaEmprestimos() {
+        return new ArrayList<>(listaEmprestimos);
+    }
+
+    public ArrayList<ItemLaboratorio> getListaItens() {
+        return new ArrayList<>(listaItens);
+    }
+
     public void exibirTodosEmprestimos(){
 
         if(listaEmprestimos.isEmpty()){

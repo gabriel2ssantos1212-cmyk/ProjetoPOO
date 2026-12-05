@@ -15,8 +15,8 @@ public class Main {
 
     public static void main(String[] args) {
 
-        File pessoas = new File("dados/pessoas.csv");
-        File acervo = new File("dados/acervo.csv");
+        File pessoas = new File("persistencia/pessoas.csv");
+        File acervo = new File("persistencia/acervo.csv");
 
         ConversorPessoas conversorPessoas = new ConversorPessoas();
 

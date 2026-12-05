@@ -20,11 +20,7 @@ public abstract class ItemLaboratorio {
 
     @Override
     public String toString(){
-        return "Tipo: " + getClass().getSimpleName() +
-                "\nPatrimônio: " + patrimonio +
-                "\nDescrição: " + descricao +
-                "\nPrazo de Empréstimo: " + obterPrazo() + " dias" +
-                "\nRegra de Multa: " + regraMulta.obterDescricao();
+        return getClass().getSimpleName() + " " + patrimonio + " - " + descricao;
     }
 
     public String getPatrimonio() {
