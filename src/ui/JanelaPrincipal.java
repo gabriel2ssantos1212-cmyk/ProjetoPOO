@@ -8,7 +8,15 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import servico.sistema.ServicoEmprestimos;
+
 public class JanelaPrincipal extends Application {
+
+    private static ServicoEmprestimos servico;
+
+    public static void configurarServico(ServicoEmprestimos servicoEmprestimos) {
+        servico = servicoEmprestimos;
+    }
 
     @Override
     public void start(Stage palco) {

@@ -195,6 +195,12 @@ public class ServicoEmprestimos {
 
     }
 
+    public ArrayList<ItemLaboratorio> listarTodosItens() {
+
+        return new ArrayList<>(listaItens);
+
+    }
+
     public void exibirItensDisponiveis(){
 
         for(ItemLaboratorio item : listarItensDisponiveis()){
