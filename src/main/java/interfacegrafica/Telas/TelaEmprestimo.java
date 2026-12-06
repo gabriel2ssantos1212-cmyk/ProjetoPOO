@@ -95,7 +95,7 @@ public class TelaEmprestimo extends VBox {
 
         ComboBox<ItemLaboratorio> combo = new ComboBox<>();
 
-        combo.getItems().addAll(servico.getListaItens());
+        combo.getItems().addAll(servico.listarItensDisponiveis());
 
         combo.setPromptText("Selecione um item");
         combo.setMaxWidth(Double.MAX_VALUE);

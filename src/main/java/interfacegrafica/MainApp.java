@@ -17,10 +17,13 @@ public class MainApp extends Application {
 
     ServicoEmprestimos servicoEmprestimos;
 
+    File arquivoPessoas;
+    File arquivoAcervo;
+
     public void inicializarSistema(){
 
-        File pessoas = new File("persistencia/pessoas.csv");
-        File acervo = new File("persistencia/acervo.csv");
+        arquivoPessoas = new File("persistencia/pessoas.csv");
+        arquivoAcervo = new File("persistencia/acervo.csv");
 
         ConversorPessoas conversorPessoas = new ConversorPessoas();
 
@@ -30,9 +33,9 @@ public class MainApp extends Application {
         ArrayList<ItemLaboratorio> listaItensLaboratorio;
 
         try {
-            listaPessoas = conversorPessoas.carregar(pessoas);
+            listaPessoas = conversorPessoas.carregar(arquivoPessoas);
 
-            listaItensLaboratorio = conversorItensLaboratorio.carregar(acervo);
+            listaItensLaboratorio = conversorItensLaboratorio.carregar(arquivoAcervo);
 
             System.out.println("Dados carregados com sucesso!");
 
@@ -55,7 +58,8 @@ public class MainApp extends Application {
 
         inicializarSistema();
 
-        JanelaPrincipal janela = new JanelaPrincipal(servicoEmprestimos);
+        JanelaPrincipal janela = new JanelaPrincipal(servicoEmprestimos,
+                arquivoAcervo,arquivoPessoas);
 
         Scene cena = new Scene(janela, 500, 450);
 

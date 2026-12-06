@@ -6,9 +6,6 @@ import servico.sistema.ServicoEmprestimos;
 import servico.manipuladorestexto.ConversorItensLaboratorio;
 import servico.manipuladorestexto.ConversorPessoas;
 
-import javafx.application.Application;
-import ui.JanelaPrincipal;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -45,10 +42,6 @@ public class Main {
                 listaItensLaboratorio,
                 listaPessoas
                 );
-
-        JanelaPrincipal.configurarServico(servicoEmprestimos);
-
-        Application.launch(JanelaPrincipal.class, args);
 
         Scanner sc = new Scanner(System.in);
 

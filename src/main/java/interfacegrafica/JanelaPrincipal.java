@@ -4,8 +4,11 @@ import interfacegrafica.Telas.TelaAcervo;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 import servico.sistema.ServicoEmprestimos;
 import javafx.scene.control.Label;
+
+import java.io.File;
 
 
 public class JanelaPrincipal extends BorderPane {
@@ -15,10 +18,12 @@ public class JanelaPrincipal extends BorderPane {
     private Label labelMultas;
     private Label labelEmprestimos;
 
-    public JanelaPrincipal(ServicoEmprestimos servico) {
+    public JanelaPrincipal(ServicoEmprestimos servico,
+                           File arquivoAcervo,
+                           File arquivoPessoas) {
         this.servico = servico;
 
-        this.menu = new MenuPrincipal(this, servico);
+        this.menu = new MenuPrincipal(this, servico,arquivoAcervo,arquivoPessoas);
         setLeft(menu);
         setBottom(criarRodape());
 
@@ -29,6 +34,11 @@ public class JanelaPrincipal extends BorderPane {
 
     public void mostrarTela(Node tela) {
         setCenter(tela);
+    }
+
+    public void fecharJanela() {
+        Stage stage = (Stage) getScene().getWindow();
+        stage.close();
     }
 
     private HBox criarRodape() {

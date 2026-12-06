@@ -8,16 +8,27 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import servico.sistema.ServicoEmprestimos;
 
+import java.io.File;
+
 public class MenuPrincipal extends VBox {
 
     private final ServicoEmprestimos servico;
     private final JanelaPrincipal janela;
 
+    private final File arquivoAcervo;
+    private final File arquivoPessoas;
+
+
     public MenuPrincipal(JanelaPrincipal janela,
-                         ServicoEmprestimos servico) {
+                         ServicoEmprestimos servico,
+                         File arquivoAcervo,
+                         File arquivoPessoas) {
 
         this.servico = servico;
         this.janela = janela;
+
+        this.arquivoAcervo = arquivoAcervo;
+        this.arquivoPessoas = arquivoPessoas;
 
         criarMenu();
     }
@@ -98,6 +109,40 @@ public class MenuPrincipal extends VBox {
 
         btnEmprestimosPessoa.setOnAction(event ->
                 janela.mostrarTela(new TelaEmprestimosPessoa(servico))
+        );
+
+        btnCadastrarItem.setOnAction(event -> {
+
+            TelaCadastroItem tela = new TelaCadastroItem(
+                    janela.getScene().getWindow()
+            );
+
+            tela.showAndWait().ifPresent(item -> {
+
+                servico.cadastrarItem(item,arquivoAcervo);
+
+            });
+
+        });
+
+        btnCadastrarPessoa.setOnAction(event -> {
+
+            TelaCadastroPessoas tela = new TelaCadastroPessoas(
+                    janela.getScene().getWindow()
+            );
+
+            tela.showAndWait().ifPresent(pessoa -> {
+
+                servico.cadastrarPessoa(pessoa,arquivoPessoas);
+
+            });
+
+        });
+
+        btnSair.setOnAction(event ->
+
+                janela.fecharJanela()
+
         );
 
     }
