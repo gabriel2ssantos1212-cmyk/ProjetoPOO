@@ -1,0 +1,8 @@
+interfacegrafica\Telas\TelaAcervo.class
+interfacegrafica\Telas\TelaEmprestimosAtivos.class
+interfacegrafica\Telas\TelaEmprestimosPessoa.class
+interfacegrafica\Telas\TelaEmprestimo.class
+interfacegrafica\Telas\TelaDevolucao.class
+interfacegrafica\Telas\TelaHistorico.class
+interfacegrafica\MenuPrincipal.class
+interfacegrafica\Telas\TelaListaEmprestimos.class
