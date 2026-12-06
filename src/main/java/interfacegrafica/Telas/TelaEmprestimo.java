@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import modelo.itens.*;
 import modelo.*;
 import servico.sistema.ServicoEmprestimos;
+import modelo.excecoes.ItemJaEmprestadoException;
 
 public class TelaEmprestimo extends VBox {
 
@@ -187,6 +188,7 @@ public class TelaEmprestimo extends VBox {
         return botao;
     }
 
+
     // Executa a operação de empréstimo
     private void realizarEmprestimo() {
 
@@ -198,21 +200,37 @@ public class TelaEmprestimo extends VBox {
 
             alerta.setTitle("Campos obrigatórios");
             alerta.setHeaderText("Não foi possível realizar o empréstimo.");
-            alerta.setContentText("Selecione um item e um usuário antes de continuar.");
+            alerta.setContentText(
+                    "Selecione um item e um usuário antes de continuar."
+            );
 
             alerta.showAndWait();
-
             return;
         }
 
-        // Aqui chamaremos o método do serviço
-        // responsável por realizar o empréstimo.
+        try {
 
-        servico.realizarEmprestimo(item.getPatrimonio(),pessoa.getMatricula());
+            servico.realizarEmprestimo(
+                    item.getPatrimonio(),
+                    pessoa.getMatricula()
+            );
 
-        mensagemResultado.setStyle("-fx-text-fill: #16a34a;");
-        mensagemResultado.setText("Empréstimo realizado com sucesso!");
-        janela.atualizarRodape();
+            mensagemResultado.setStyle("-fx-text-fill: #16a34a;");
+            mensagemResultado.setText("Empréstimo realizado com sucesso!");
 
+            janela.atualizarRodape();
+
+        } catch (ItemJaEmprestadoException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+
+            alerta.setTitle("Item indisponível");
+            alerta.setHeaderText("Não foi possível realizar o empréstimo.");
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
+
+        }
     }
+
 }
