@@ -109,8 +109,8 @@ public class TelaCadastroPessoas extends Dialog<Pessoa> {
         grade.setVgap(18);
         grade.setAlignment(Pos.CENTER);
 
-        adicionarCampo(grade, "Nome:", campoMatricula, 0);
-        adicionarCampo(grade, "Descrição:", campoNome, 1);
+        adicionarCampo(grade, "Matrícula:", campoMatricula, 0);
+        adicionarCampo(grade, "Nome:", campoNome, 1);
 
         VBox formulario = new VBox(
                 18,
